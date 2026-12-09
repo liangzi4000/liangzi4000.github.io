@@ -482,25 +482,51 @@
             margin-bottom: 0;
         }
 
-        .bit-bar {
-            display: flex;
-            border-radius: 8px;
-            overflow: hidden;
+        /* Bit diagram: 64 equal columns, one per bit, so the bar and the
+           machine ID bracket below it line up exactly */
+        .bit-diagram {
             margin-bottom: 15px;
             font-size: 0.8em;
             font-weight: 600;
-            color: white;
             text-align: center;
         }
 
-        .bit-bar span {
-            padding: 8px 4px;
+        .bit-bar,
+        .bit-under {
+            display: grid;
+            grid-template-columns: repeat(64, minmax(0, 1fr));
+        }
+
+        .bit-bar {
+            border-radius: 8px;
+            overflow: hidden;
+            color: white;
+        }
+
+        .bit-bar > span {
+            padding: 8px 2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .bit-bar .short { display: none; }
+        .machine-bracket {
+            grid-column: 43 / span 10;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .machine-bracket::before {
+            content: '';
+            display: block;
+            height: 8px;
+            margin: 3px 1px 4px;
+            border: 2px solid #475569;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .bit-diagram .short { display: none; }
 
         .swatch {
             display: inline-block;
@@ -570,8 +596,8 @@
                 min-width: 0;
             }
 
-            .bit-bar .full { display: none; }
-            .bit-bar .short { display: inline; }
+            .bit-diagram .full { display: none; }
+            .bit-diagram .short { display: inline; }
 
             .info-row {
                 flex-direction: column;
@@ -774,12 +800,17 @@
 
                     <div class="info-card">
                         <div class="section-title">Snowflake Components</div>
-                        <div class="bit-bar" aria-hidden="true">
-                            <span class="seg-sign" style="flex: 1; padding: 0; min-width: 4px;" title="Sign bit (1 bit)"></span>
-                            <span class="seg-time" style="flex: 41;" title="Timestamp (41 bits)"><span class="full">Timestamp · 41</span><span class="short">Timestamp</span></span>
-                            <span class="seg-dc" style="flex: 5;" id="sfBarField1"><span class="full"></span><span class="short">5</span></span>
-                            <span class="seg-worker" style="flex: 5;" id="sfBarField2"><span class="full"></span><span class="short">5</span></span>
-                            <span class="seg-seq" style="flex: 12;" id="sfBarSeq"><span class="full"></span><span class="short">12</span></span>
+                        <div class="bit-diagram" aria-hidden="true">
+                            <div class="bit-bar">
+                                <span class="seg-sign" style="grid-column: span 1; padding: 0;" title="Sign bit (1 bit)"></span>
+                                <span class="seg-time" style="grid-column: span 41;" title="Timestamp (41 bits)"><span class="full">Timestamp · 41</span><span class="short">Timestamp</span></span>
+                                <span class="seg-dc" style="grid-column: span 5;" id="sfBarField1"><span class="full"></span><span class="short">5</span></span>
+                                <span class="seg-worker" style="grid-column: span 5;" id="sfBarField2"><span class="full"></span><span class="short">5</span></span>
+                                <span class="seg-seq" style="grid-column: span 12;" id="sfBarSeq"><span class="full"></span><span class="short">12</span></span>
+                            </div>
+                            <div class="bit-under">
+                                <span class="machine-bracket" title="Machine ID (10 bits, 21–12)"><span class="full">Machine ID · 10</span><span class="short">Machine</span></span>
+                            </div>
                         </div>
                         <div class="info-row">
                             <span class="info-label"><span class="swatch seg-sign"></span>Sign Bit <span class="bit-range">(bit 63)</span>:</span>

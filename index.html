@@ -500,6 +500,23 @@
             text-overflow: ellipsis;
         }
 
+        .bit-bar .short { display: none; }
+
+        .swatch {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .bit-range {
+            font-weight: 400;
+            color: #777;
+            font-size: 0.9em;
+        }
+
         .seg-sign { background: #94a3b8; }
         .seg-time { background: #667eea; }
         .seg-dc { background: #10b981; }
@@ -552,6 +569,9 @@
             .tabs .tab-btn {
                 min-width: 0;
             }
+
+            .bit-bar .full { display: none; }
+            .bit-bar .short { display: inline; }
 
             .info-row {
                 flex-direction: column;
@@ -755,30 +775,34 @@
                     <div class="info-card">
                         <div class="section-title">Snowflake Components</div>
                         <div class="bit-bar" aria-hidden="true">
-                            <span class="seg-sign" style="flex: 1;" title="Sign bit">S</span>
-                            <span class="seg-time" style="flex: 41;">Timestamp · 41</span>
-                            <span class="seg-dc" style="flex: 5;" title="Datacenter ID">DC · 5</span>
-                            <span class="seg-worker" style="flex: 5;" title="Worker ID">Worker · 5</span>
-                            <span class="seg-seq" style="flex: 12;">Sequence · 12</span>
+                            <span class="seg-sign" style="flex: 1; padding: 0; min-width: 4px;" title="Sign bit (1 bit)"></span>
+                            <span class="seg-time" style="flex: 41;" title="Timestamp (41 bits)"><span class="full">Timestamp · 41</span><span class="short">Timestamp</span></span>
+                            <span class="seg-dc" style="flex: 5;" id="sfBarField1"><span class="full"></span><span class="short">5</span></span>
+                            <span class="seg-worker" style="flex: 5;" id="sfBarField2"><span class="full"></span><span class="short">5</span></span>
+                            <span class="seg-seq" style="flex: 12;" id="sfBarSeq"><span class="full"></span><span class="short">12</span></span>
                         </div>
                         <div class="info-row">
-                            <span class="info-label">Timestamp Offset (41-bit):</span>
+                            <span class="info-label"><span class="swatch seg-sign"></span>Sign Bit <span class="bit-range">(bit 63)</span>:</span>
+                            <span class="info-value" id="sfSign"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><span class="swatch seg-time"></span>Timestamp Offset <span class="bit-range">(41 bits, 62–22)</span>:</span>
                             <span class="info-value" id="sfTimeBits"></span>
                         </div>
                         <div class="info-row">
-                            <span class="info-label">Datacenter ID (5-bit):</span>
+                            <span class="info-label"><span class="swatch seg-dc"></span><span id="sfField1Label">Datacenter ID</span> <span class="bit-range">(5 bits, 21–17)</span>:</span>
                             <span class="info-value" id="sfDatacenter"></span>
                         </div>
                         <div class="info-row">
-                            <span class="info-label">Worker ID (5-bit):</span>
+                            <span class="info-label"><span class="swatch seg-worker"></span><span id="sfField2Label">Worker ID</span> <span class="bit-range">(5 bits, 16–12)</span>:</span>
                             <span class="info-value" id="sfWorker"></span>
                         </div>
                         <div class="info-row">
-                            <span class="info-label">Machine ID (10-bit combined):</span>
+                            <span class="info-label"><span class="swatch" style="background: linear-gradient(90deg, #10b981 50%, #f59e0b 50%);"></span>Machine ID <span class="bit-range">(10 bits, 21–12 combined)</span>:</span>
                             <span class="info-value" id="sfMachine"></span>
                         </div>
                         <div class="info-row">
-                            <span class="info-label">Sequence (12-bit):</span>
+                            <span class="info-label"><span class="swatch seg-seq"></span><span id="sfSeqLabel">Sequence</span> <span class="bit-range">(12 bits, 11–0)</span>:</span>
                             <span class="info-value" id="sfSequence"></span>
                         </div>
                     </div>
@@ -1218,6 +1242,18 @@ ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
             sequence: 0
         };
 
+        // Names of the 10 machine bits and the 12 counter bits differ by system
+        const SF_FIELD_NAMES = {
+            standard: { field1: 'Datacenter ID', field1Short: 'DC', field2: 'Worker ID', field2Short: 'Worker', seq: 'Sequence' },
+            discord: { field1: 'Internal Worker ID', field1Short: 'Worker', field2: 'Internal Process ID', field2Short: 'Process', seq: 'Increment' }
+        };
+
+        function getSnowflakeFieldNames() {
+            return document.getElementById('sfEpochPreset').value === '1420070400000'
+                ? SF_FIELD_NAMES.discord
+                : SF_FIELD_NAMES.standard;
+        }
+
         function onEpochPresetChange() {
             const custom = document.getElementById('sfEpochPreset').value === 'custom';
             const customInput = document.getElementById('sfEpochCustom');
@@ -1290,6 +1326,17 @@ ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
             document.getElementById('sfDatetimeLocal').textContent = date.toString();
             document.getElementById('sfRelativeTime').textContent = relativeTime;
 
+            const names = getSnowflakeFieldNames();
+            document.getElementById('sfField1Label').textContent = names.field1;
+            document.getElementById('sfField2Label').textContent = names.field2;
+            document.getElementById('sfSeqLabel').textContent = names.seq;
+            [['sfBarField1', names.field1Short, names.field1, 5], ['sfBarField2', names.field2Short, names.field2, 5], ['sfBarSeq', names.seq, names.seq, 12]].forEach(function(seg) {
+                const el = document.getElementById(seg[0]);
+                el.querySelector('.full').textContent = `${seg[1]} · ${seg[3]}`;
+                el.title = `${seg[2]} (${seg[3]} bits)`;
+            });
+
+            document.getElementById('sfSign').textContent = `${Number(id >> 63n)} (always 0)`;
             document.getElementById('sfTimeBits').textContent = `${timeOffset.toString()} ms after epoch (0x${timeOffset.toString(16)})`;
             document.getElementById('sfDatacenter').textContent = `${datacenter} (0b${datacenter.toString(2).padStart(5, '0')})`;
             document.getElementById('sfWorker').textContent = `${worker} (0b${worker.toString(2).padStart(5, '0')})`;
@@ -1302,9 +1349,9 @@ ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
 <span class="highlight">Timestamp (41 bits):</span>
 <span class="bin-time">${binary.substring(1, 42).match(/.{1,8}/g).join(' ')}</span>
 
-<span class="highlight">Datacenter ID (5 bits):</span> <span class="bin-dc">${binary.substring(42, 47)}</span>
-<span class="highlight">Worker ID (5 bits):</span> <span class="bin-worker">${binary.substring(47, 52)}</span>
-<span class="highlight">Sequence (12 bits):</span> <span class="bin-seq">${binary.substring(52, 64)}</span>
+<span class="highlight">${names.field1} (5 bits):</span> <span class="bin-dc">${binary.substring(42, 47)}</span>
+<span class="highlight">${names.field2} (5 bits):</span> <span class="bin-worker">${binary.substring(47, 52)}</span>
+<span class="highlight">${names.seq} (12 bits):</span> <span class="bin-seq">${binary.substring(52, 64)}</span>
             `.trim();
 
             results.style.display = 'block';

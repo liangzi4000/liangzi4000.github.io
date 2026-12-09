@@ -438,6 +438,15 @@
             display: block;
         }
 
+        /* Educational content shown only for the active tab */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
         .epoch-row {
             display: flex;
             gap: 10px;
@@ -782,124 +791,229 @@
             </div>
         </div>
 
-        <!-- Educational Content Section -->
-        <div class="content-section">
-            <h2>How to Use This UUID v7 Parser</h2>
-            <p>Using our UUID v7 parser is simple and fast:</p>
-            <ol>
-                <li><strong>Paste your UUID:</strong> Enter any UUID v7 in the input field above (with or without hyphens)</li>
-                <li><strong>Parse instantly:</strong> Click "Parse UUID" or press Enter to decode the UUID</li>
-                <li><strong>View details:</strong> See timestamp, components, and binary representation</li>
-                <li><strong>Generate new UUIDs:</strong> Use the "Generate UUID v7" button to create new time-ordered identifiers</li>
-            </ol>
-            <p>The parser accepts UUIDs in both formats: <code>018c7e69-6f4e-7abc-9def-0123456789ab</code> or <code>018c7e696f4e7abc9def0123456789ab</code></p>
-        </div>
-
-        <div class="content-section">
-            <h2>What is UUID Version 7?</h2>
-            <p>UUID v7 (Universally Unique Identifier version 7) is a time-ordered UUID format introduced in RFC 9562. It represents a significant improvement over previous UUID versions for database and distributed systems.</p>
-            
-            <h3>Key Features of UUID v7</h3>
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <h3>Time-Ordered</h3>
-                    <p>Contains a Unix timestamp in milliseconds, making UUIDs naturally sortable by creation time.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Better Indexing</h3>
-                    <p>Sequential nature improves database B-tree index performance compared to random UUIDs.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Globally Unique</h3>
-                    <p>Combines timestamp with random data to ensure uniqueness across distributed systems.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Standard Format</h3>
-                    <p>Follows RFC 9562 standard with 128-bit structure compatible with existing UUID implementations.</p>
-                </div>
+        <!-- Educational content: UUID v7 tab -->
+        <div class="tab-content active" data-tab="uuid">
+            <div class="content-section">
+                <h2>How to Use This UUID v7 Parser</h2>
+                <p>Using our UUID v7 parser is simple and fast:</p>
+                <ol>
+                    <li><strong>Paste your UUID:</strong> Enter any UUID v7 in the input field above (with or without hyphens)</li>
+                    <li><strong>Parse instantly:</strong> Click "Parse UUID" or press Enter to decode the UUID</li>
+                    <li><strong>View details:</strong> See timestamp, components, and binary representation</li>
+                    <li><strong>Generate new UUIDs:</strong> Use the "Generate UUID v7" button to create new time-ordered identifiers</li>
+                </ol>
+                <p>The parser accepts UUIDs in both formats: <code>018c7e69-6f4e-7abc-9def-0123456789ab</code> or <code>018c7e696f4e7abc9def0123456789ab</code></p>
             </div>
 
-            <h3>UUID v7 Structure Breakdown</h3>
-            <p>A UUID v7 consists of 128 bits organized as follows:</p>
-            <ul>
-                <li><strong>Timestamp (48 bits):</strong> Unix timestamp in milliseconds since epoch</li>
-                <li><strong>Version (4 bits):</strong> Always set to 0111 (7) to indicate version 7</li>
-                <li><strong>Random A (12 bits):</strong> Random data for additional uniqueness</li>
-                <li><strong>Variant (2 bits):</strong> Set to 10 for RFC 4122 variant</li>
-                <li><strong>Random B (62 bits):</strong> Additional random data for collision prevention</li>
-            </ul>
+            <div class="content-section">
+                <h2>What is UUID Version 7?</h2>
+                <p>UUID v7 (Universally Unique Identifier version 7) is a time-ordered UUID format introduced in RFC 9562. It represents a significant improvement over previous UUID versions for database and distributed systems.</p>
+                
+                <h3>Key Features of UUID v7</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>Time-Ordered</h3>
+                        <p>Contains a Unix timestamp in milliseconds, making UUIDs naturally sortable by creation time.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Better Indexing</h3>
+                        <p>Sequential nature improves database B-tree index performance compared to random UUIDs.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Globally Unique</h3>
+                        <p>Combines timestamp with random data to ensure uniqueness across distributed systems.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Standard Format</h3>
+                        <p>Follows RFC 9562 standard with 128-bit structure compatible with existing UUID implementations.</p>
+                    </div>
+                </div>
+
+                <h3>UUID v7 Structure Breakdown</h3>
+                <p>A UUID v7 consists of 128 bits organized as follows:</p>
+                <ul>
+                    <li><strong>Timestamp (48 bits):</strong> Unix timestamp in milliseconds since epoch</li>
+                    <li><strong>Version (4 bits):</strong> Always set to 0111 (7) to indicate version 7</li>
+                    <li><strong>Random A (12 bits):</strong> Random data for additional uniqueness</li>
+                    <li><strong>Variant (2 bits):</strong> Set to 10 for RFC 4122 variant</li>
+                    <li><strong>Random B (62 bits):</strong> Additional random data for collision prevention</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>UUID v7 vs Other UUID Versions</h2>
+                
+                <h3>UUID v7 vs UUID v4 (Random)</h3>
+                <ul>
+                    <li><strong>UUID v4:</strong> Completely random, poor database index performance, no time information</li>
+                    <li><strong>UUID v7:</strong> Time-ordered, excellent index performance, embedded timestamp</li>
+                </ul>
+
+                <h3>UUID v7 vs UUID v1 (Time-based)</h3>
+                <ul>
+                    <li><strong>UUID v1:</strong> Uses MAC address (privacy concerns), 100-nanosecond precision, non-sequential format</li>
+                    <li><strong>UUID v7:</strong> No MAC address, millisecond precision, naturally sortable format</li>
+                </ul>
+
+                <h3>When to Use UUID v7</h3>
+                <ul>
+                    <li>Database primary keys requiring good indexing performance</li>
+                    <li>Distributed systems where creation time matters</li>
+                    <li>Applications needing sortable identifiers</li>
+                    <li>Systems migrating from UUID v1 without MAC address exposure</li>
+                    <li>Time-series data with unique identifiers</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>Common Use Cases for UUID v7</h2>
+                
+                <h3>1. Database Primary Keys</h3>
+                <p>UUID v7 makes excellent primary keys because the time-ordered nature reduces B-tree fragmentation and improves insert performance. Unlike random UUID v4, v7 UUIDs cluster together when created around the same time.</p>
+
+                <h3>2. Distributed Event Logging</h3>
+                <p>When logging events across multiple servers, UUID v7 allows you to sort events chronologically without requiring synchronized clocks or complex coordination.</p>
+
+                <h3>3. API Request Identifiers</h3>
+                <p>Track API requests with unique, time-ordered identifiers that make debugging and log analysis easier.</p>
+
+                <h3>4. Document Management Systems</h3>
+                <p>Assign UUID v7 identifiers to documents, ensuring both uniqueness and natural chronological ordering.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>UUID v7 Frequently Asked Questions</h2>
+                
+                <h3>What is UUID v7?</h3>
+                <p>UUID v7 is a time-ordered universally unique identifier that includes a Unix timestamp in the first 48 bits, followed by version and random data. It provides better database indexing performance compared to random UUIDs while maintaining global uniqueness.</p>
+
+                <h3>How do I use the UUID v7 parser?</h3>
+                <p>Simply paste your UUID v7 into the input field and click "Parse UUID" or press Enter. The tool will display the timestamp, components, and binary representation. You can also generate a new UUID v7 using the "Generate UUID" button.</p>
+
+                <h3>What information can I extract from a UUID v7?</h3>
+                <p>You can extract the Unix timestamp (creation time), version number, variant type, and random data components. The tool displays both human-readable dates and binary representation of all UUID parts.</p>
+
+                <h3>Can I parse UUIDs without hyphens?</h3>
+                <p>Yes! Our parser accepts UUIDs in both formats: with hyphens (018c7e69-6f4e-7abc-9def-0123456789ab) or without (018c7e696f4e7abc9def0123456789ab).</p>
+
+                <h3>What's the difference between UUID v7 and UUID v4?</h3>
+                <p>UUID v4 is completely random with no time information and poor database indexing. UUID v7 is time-ordered with embedded timestamps, providing better performance in databases and natural sortability.</p>
+
+                <h3>Is UUID v7 secure to use?</h3>
+                <p>Yes, UUID v7 is secure for most applications. While it reveals creation time, it includes 74 bits of random data to prevent prediction and ensure uniqueness. It doesn't expose MAC addresses unlike UUID v1.</p>
+
+                <h3>How accurate is the UUID v7 timestamp?</h3>
+                <p>UUID v7 timestamps have millisecond precision based on Unix epoch time. The accuracy depends on the system clock when the UUID was generated.</p>
+
+                <h3>Can I use UUID v7 as a database primary key?</h3>
+                <p>Yes! UUID v7 is excellent for database primary keys because its time-ordered nature improves B-tree index performance and reduces fragmentation compared to random UUIDs.</p>
+            </div>
         </div>
 
+        <!-- Educational content: Snowflake ID tab -->
+        <div class="tab-content" data-tab="snowflake">
+            <div class="content-section">
+                <h2>How to Use This Snowflake ID Parser</h2>
+                <p>Decoding a Snowflake ID takes a few seconds:</p>
+                <ol>
+                    <li><strong>Paste your ID:</strong> Enter a Snowflake ID in the input field above, as a decimal number or as hex starting with <code>0x</code></li>
+                    <li><strong>Pick the epoch:</strong> Choose Twitter / X, Discord, Unix, or enter a custom epoch in milliseconds</li>
+                    <li><strong>Parse instantly:</strong> Click "Parse Snowflake" or press Enter</li>
+                    <li><strong>View details:</strong> See the creation time, datacenter ID, worker ID, sequence number and binary layout</li>
+                    <li><strong>Generate new IDs:</strong> Use the "Generate Snowflake" button to create a valid ID for the chosen epoch</li>
+                </ol>
+                <p>Accepted formats: <code>1541815603606036480</code>, <code>1,541,815,603,606,036,480</code> or <code>0x1565a11f6217a000</code></p>
+            </div>
+
+            <div class="content-section">
+                <h2>What is a Snowflake ID?</h2>
+                <p>A Snowflake ID is a 64-bit, time-ordered unique identifier first designed at Twitter in 2010 and since adopted by Discord, Instagram, Mastodon and many other systems. Because it fits in a single 64-bit integer, it is compact, fast to index, and roughly sortable by creation time.</p>
+
+                <h3>Key Features of Snowflake IDs</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>Compact</h3>
+                        <p>Fits in a single 64-bit integer, so it works in a standard <code>BIGINT</code> column.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Time-Ordered</h3>
+                        <p>The timestamp sits in the high bits, so IDs sort roughly by creation time.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>No Central Server</h3>
+                        <p>Each worker generates IDs on its own, using its machine ID and a local sequence counter.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>High Throughput</h3>
+                        <p>Up to 4,096 IDs per millisecond on each worker, across up to 1,024 workers.</p>
+                    </div>
+                </div>
+
+                <h3>Snowflake ID Structure Breakdown</h3>
+                <p>A Snowflake ID consists of 64 bits organized as follows:</p>
+                <ul>
+                    <li><strong>Sign bit (1 bit):</strong> Always 0, so the ID stays a positive signed 64-bit integer</li>
+                    <li><strong>Timestamp (41 bits):</strong> Milliseconds since a custom epoch — enough for about 69 years</li>
+                    <li><strong>Datacenter ID (5 bits):</strong> Identifies the datacenter (0–31)</li>
+                    <li><strong>Worker ID (5 bits):</strong> Identifies the machine or process within the datacenter (0–31)</li>
+                    <li><strong>Sequence (12 bits):</strong> Counter for IDs created in the same millisecond on the same worker (0–4095)</li>
+                </ul>
+                <p>Some systems use the 10 machine bits differently — Discord calls them <em>internal worker ID</em> and <em>internal process ID</em> — but the bit positions are the same, so this parser works for them.</p>
+
+                <h3>Common Snowflake Epochs</h3>
+                <table class="compare">
+                    <thead>
+                        <tr><th>System</th><th>Epoch (ms)</th><th>Date (UTC)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Twitter / X</td><td><code>1288834974657</code></td><td>2010-11-04 01:42:54.657</td></tr>
+                        <tr><td>Discord</td><td><code>1420070400000</code></td><td>2015-01-01 00:00:00</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>How to Decode a Snowflake ID</h3>
+                <p>The creation time is <code>(id &gt;&gt; 22) + epoch</code>. The datacenter ID is <code>(id &gt;&gt; 17) &amp; 0x1F</code>, the worker ID is <code>(id &gt;&gt; 12) &amp; 0x1F</code>, and the sequence is <code>id &amp; 0xFFF</code>. The parser above does this for you instantly.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Common Use Cases for Snowflake IDs</h2>
+
+                <h3>1. Social Media Posts and Messages</h3>
+                <p>Twitter / X uses Snowflake IDs for tweets, and Discord uses them for messages, users, channels and servers. The embedded timestamp lets anyone tell when an item was created from its ID alone.</p>
+
+                <h3>2. Database Primary Keys</h3>
+                <p>A 64-bit integer key is compact and fast to index, and its time order keeps inserts at the end of the B-tree index.</p>
+
+                <h3>3. High-Volume Distributed Systems</h3>
+                <p>Many servers can generate IDs at the same time without talking to each other, as long as each has a unique datacenter and worker ID.</p>
+
+                <h3>4. Order and Event Numbering</h3>
+                <p>Orders, payments and events get unique, roughly chronological numbers that still fit in a standard <code>BIGINT</code> column.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Snowflake ID Frequently Asked Questions</h2>
+
+            <h3>What is a Snowflake ID?</h3>
+            <p>A Snowflake ID is a 64-bit, time-ordered identifier first designed at Twitter. It contains a sign bit, a 41-bit millisecond timestamp relative to a custom epoch, a 10-bit machine ID (often split into 5-bit datacenter and 5-bit worker IDs), and a 12-bit sequence number.</p>
+
+            <h3>How do I get the timestamp from a Snowflake ID?</h3>
+            <p>Shift the ID right by 22 bits and add the epoch used by the system that generated it. For Twitter/X the epoch is 1288834974657 ms; for Discord it is 1420070400000 ms. Paste the ID into the Snowflake tab and pick the epoch to decode it instantly.</p>
+
+            <h3>Why does my Snowflake ID show the wrong date?</h3>
+            <p>Each system picks its own epoch. If the decoded date looks wrong, the ID was probably generated with a different epoch — try another preset or enter the system's custom epoch in milliseconds.</p>
+
+                <h3>Can Snowflake IDs collide?</h3>
+                <p>Not if every worker has a unique datacenter and worker ID and its clock never runs backwards. Two workers sharing the same machine ID, or a clock that jumps back, can produce duplicates.</p>
+
+                <h3>Why do JavaScript apps sometimes show the wrong Snowflake ID?</h3>
+                <p>JavaScript numbers can only hold integers exactly up to 2<sup>53</sup>, but Snowflake IDs use up to 63 bits. APIs therefore often send them as strings. This parser uses <code>BigInt</code>, so it handles the full 64-bit range exactly.</p>
+            </div>
+        </div>
+
+        <!-- Shared comparison, shown on both tabs -->
         <div class="content-section">
-            <h2>UUID v7 vs Other UUID Versions</h2>
-            
-            <h3>UUID v7 vs UUID v4 (Random)</h3>
-            <ul>
-                <li><strong>UUID v4:</strong> Completely random, poor database index performance, no time information</li>
-                <li><strong>UUID v7:</strong> Time-ordered, excellent index performance, embedded timestamp</li>
-            </ul>
-
-            <h3>UUID v7 vs UUID v1 (Time-based)</h3>
-            <ul>
-                <li><strong>UUID v1:</strong> Uses MAC address (privacy concerns), 100-nanosecond precision, non-sequential format</li>
-                <li><strong>UUID v7:</strong> No MAC address, millisecond precision, naturally sortable format</li>
-            </ul>
-
-            <h3>When to Use UUID v7</h3>
-            <ul>
-                <li>Database primary keys requiring good indexing performance</li>
-                <li>Distributed systems where creation time matters</li>
-                <li>Applications needing sortable identifiers</li>
-                <li>Systems migrating from UUID v1 without MAC address exposure</li>
-                <li>Time-series data with unique identifiers</li>
-            </ul>
-        </div>
-
-        <div class="content-section">
-            <h2>Common Use Cases for UUID v7</h2>
-            
-            <h3>1. Database Primary Keys</h3>
-            <p>UUID v7 makes excellent primary keys because the time-ordered nature reduces B-tree fragmentation and improves insert performance. Unlike random UUID v4, v7 UUIDs cluster together when created around the same time.</p>
-
-            <h3>2. Distributed Event Logging</h3>
-            <p>When logging events across multiple servers, UUID v7 allows you to sort events chronologically without requiring synchronized clocks or complex coordination.</p>
-
-            <h3>3. API Request Identifiers</h3>
-            <p>Track API requests with unique, time-ordered identifiers that make debugging and log analysis easier.</p>
-
-            <h3>4. Document Management Systems</h3>
-            <p>Assign UUID v7 identifiers to documents, ensuring both uniqueness and natural chronological ordering.</p>
-        </div>
-
-        <div class="content-section" id="snowflake-guide">
-            <h2>What is a Snowflake ID?</h2>
-            <p>A Snowflake ID is a 64-bit, time-ordered unique identifier first designed at Twitter in 2010 and since adopted by Discord, Instagram, Mastodon and many other systems. Because it fits in a single 64-bit integer, it is smaller than a 128-bit UUID while still being roughly sortable by creation time.</p>
-
-            <h3>Snowflake ID Structure Breakdown</h3>
-            <ul>
-                <li><strong>Sign bit (1 bit):</strong> Always 0, so the ID stays a positive signed 64-bit integer</li>
-                <li><strong>Timestamp (41 bits):</strong> Milliseconds since a custom epoch — enough for about 69 years</li>
-                <li><strong>Datacenter ID (5 bits):</strong> Identifies the datacenter (0–31)</li>
-                <li><strong>Worker ID (5 bits):</strong> Identifies the machine or process within the datacenter (0–31)</li>
-                <li><strong>Sequence (12 bits):</strong> Counter for IDs created in the same millisecond on the same worker (0–4095)</li>
-            </ul>
-            <p>Some systems use the 10 machine bits differently — Discord calls them <em>internal worker ID</em> and <em>internal process ID</em> — but the bit positions are the same, so this parser works for them.</p>
-
-            <h3>Common Snowflake Epochs</h3>
-            <table class="compare">
-                <thead>
-                    <tr><th>System</th><th>Epoch (ms)</th><th>Date (UTC)</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Twitter / X</td><td><code>1288834974657</code></td><td>2010-11-04 01:42:54.657</td></tr>
-                    <tr><td>Discord</td><td><code>1420070400000</code></td><td>2015-01-01 00:00:00</td></tr>
-                </tbody>
-            </table>
-
-            <h3>How to Decode a Snowflake ID</h3>
-            <p>The creation time is <code>(id &gt;&gt; 22) + epoch</code>. The datacenter ID is <code>(id &gt;&gt; 17) &amp; 0x1F</code>, the worker ID is <code>(id &gt;&gt; 12) &amp; 0x1F</code>, and the sequence is <code>id &amp; 0xFFF</code>. Switch to the <a href="#snowflake" onclick="switchTab('snowflake'); document.getElementById('tab-snowflake').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;">Snowflake ID tab</a> above to do this instantly.</p>
-
-            <h3>UUID v7 vs Snowflake ID</h3>
+            <h2>UUID v7 vs Snowflake ID</h2>
             <table class="compare">
                 <thead>
                     <tr><th></th><th>UUID v7</th><th>Snowflake ID</th></tr>
@@ -912,43 +1026,6 @@
                     <tr><td>Standard</td><td>RFC 9562</td><td>No formal standard</td></tr>
                 </tbody>
             </table>
-        </div>
-
-        <div class="content-section">
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            
-            <h3>What is UUID v7?</h3>
-            <p>UUID v7 is a time-ordered universally unique identifier that includes a Unix timestamp in the first 48 bits, followed by version and random data. It provides better database indexing performance compared to random UUIDs while maintaining global uniqueness.</p>
-
-            <h3>How do I use the UUID v7 parser?</h3>
-            <p>Simply paste your UUID v7 into the input field and click "Parse UUID" or press Enter. The tool will display the timestamp, components, and binary representation. You can also generate a new UUID v7 using the "Generate UUID" button.</p>
-
-            <h3>What information can I extract from a UUID v7?</h3>
-            <p>You can extract the Unix timestamp (creation time), version number, variant type, and random data components. The tool displays both human-readable dates and binary representation of all UUID parts.</p>
-
-            <h3>Can I parse UUIDs without hyphens?</h3>
-            <p>Yes! Our parser accepts UUIDs in both formats: with hyphens (018c7e69-6f4e-7abc-9def-0123456789ab) or without (018c7e696f4e7abc9def0123456789ab).</p>
-
-            <h3>What's the difference between UUID v7 and UUID v4?</h3>
-            <p>UUID v4 is completely random with no time information and poor database indexing. UUID v7 is time-ordered with embedded timestamps, providing better performance in databases and natural sortability.</p>
-
-            <h3>Is UUID v7 secure to use?</h3>
-            <p>Yes, UUID v7 is secure for most applications. While it reveals creation time, it includes 74 bits of random data to prevent prediction and ensure uniqueness. It doesn't expose MAC addresses unlike UUID v1.</p>
-
-            <h3>How accurate is the UUID v7 timestamp?</h3>
-            <p>UUID v7 timestamps have millisecond precision based on Unix epoch time. The accuracy depends on the system clock when the UUID was generated.</p>
-
-            <h3>Can I use UUID v7 as a database primary key?</h3>
-            <p>Yes! UUID v7 is excellent for database primary keys because its time-ordered nature improves B-tree index performance and reduces fragmentation compared to random UUIDs.</p>
-
-            <h3>What is a Snowflake ID?</h3>
-            <p>A Snowflake ID is a 64-bit, time-ordered identifier first designed at Twitter. It contains a sign bit, a 41-bit millisecond timestamp relative to a custom epoch, a 10-bit machine ID (often split into 5-bit datacenter and 5-bit worker IDs), and a 12-bit sequence number.</p>
-
-            <h3>How do I get the timestamp from a Snowflake ID?</h3>
-            <p>Shift the ID right by 22 bits and add the epoch used by the system that generated it. For Twitter/X the epoch is 1288834974657 ms; for Discord it is 1420070400000 ms. Paste the ID into the Snowflake tab and pick the epoch to decode it instantly.</p>
-
-            <h3>Why does my Snowflake ID show the wrong date?</h3>
-            <p>Each system picks its own epoch. If the decoded date looks wrong, the ID was probably generated with a different epoch — try another preset or enter the system's custom epoch in milliseconds.</p>
         </div>
 
         <footer>
@@ -1120,6 +1197,9 @@ ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
                 document.getElementById('tab-' + tab).classList.toggle('active', active);
                 document.getElementById('tab-' + tab).setAttribute('aria-selected', active ? 'true' : 'false');
                 document.getElementById('panel-' + tab).classList.toggle('active', active);
+            });
+            document.querySelectorAll('.tab-content').forEach(function(section) {
+                section.classList.toggle('active', section.dataset.tab === name);
             });
             if (history.replaceState) {
                 history.replaceState(null, '', name === 'snowflake' ? '#snowflake' : location.pathname + location.search);

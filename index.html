@@ -13,9 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Meta Tags -->
-    <title>UUID v7 Parser & Analyzer Tool - Free Online UUID Decoder</title>
-    <meta name="description" content="Free UUID v7 parser tool to decode timestamps, analyze components, and convert UUIDs. Instant parsing with detailed breakdown of version 7 UUID structure and binary representation.">
-    <meta name="keywords" content="UUID v7 parser, UUID decoder, UUID analyzer, UUID timestamp, UUID version 7, parse UUID, decode UUID, UUID tool">
+    <title>UUID v7 & Snowflake ID Parser - Free Online UUID and Snowflake Decoder</title>
+    <meta name="description" content="Free UUID v7 and Snowflake ID parser to decode timestamps, analyze components, and generate IDs. Supports Twitter/X, Discord and custom-epoch Snowflake IDs with full binary breakdown.">
+    <meta name="keywords" content="UUID v7 parser, UUID decoder, UUID analyzer, UUID timestamp, UUID version 7, parse UUID, decode UUID, UUID tool, Snowflake ID parser, Snowflake decoder, Twitter Snowflake, Discord Snowflake, Snowflake timestamp">
     <meta name="author" content="UUIDParser.net">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://uuidparser.net/">
@@ -56,7 +56,9 @@
             "Extract timestamp information",
             "Analyze UUID components",
             "Generate UUID v7",
-            "Binary representation viewer"
+            "Binary representation viewer",
+            "Parse Snowflake IDs (Twitter/X, Discord, custom epoch)",
+            "Generate Snowflake IDs"
         ]
     }
     </script>
@@ -89,6 +91,22 @@
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "You can extract the Unix timestamp (creation time), version number, variant type, and random data components. The tool displays both human-readable dates and binary representation of all UUID parts."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a Snowflake ID?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A Snowflake ID is a 64-bit, time-ordered identifier first designed at Twitter. It contains a sign bit, a 41-bit millisecond timestamp relative to a custom epoch, a 10-bit machine ID (often split into 5-bit datacenter and 5-bit worker IDs), and a 12-bit sequence number."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I get the timestamp from a Snowflake ID?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Shift the ID right by 22 bits and add the epoch used by the system that generated it. For Twitter/X the epoch is 1288834974657 ms; for Discord it is 1420070400000 ms. Paste the ID into the Snowflake tab and pick the epoch to decode it instantly."
                 }
             }
         ]
@@ -336,6 +354,7 @@
             overflow-x: auto;
             margin-top: 10px;
             line-height: 1.6;
+            white-space: pre-line;
         }
 
         .highlight {
@@ -382,6 +401,127 @@
             text-decoration: underline;
         }
 
+        /* Tool tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            background: transparent;
+            color: #555;
+            border-radius: 8px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.35);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .epoch-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .epoch-row select,
+        .epoch-row input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        select {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .hint {
+            font-size: 0.85em;
+            color: #777;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .bit-bar {
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+        }
+
+        .bit-bar span {
+            padding: 8px 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seg-sign { background: #94a3b8; }
+        .seg-time { background: #667eea; }
+        .seg-dc { background: #10b981; }
+        .seg-worker { background: #f59e0b; }
+        .seg-seq { background: #ef4444; }
+
+        .bin-sign { color: #94a3b8; }
+        .bin-time { color: #a5b4fc; }
+        .bin-dc { color: #34d399; }
+        .bin-worker { color: #fbbf24; }
+        .bin-seq { color: #f87171; }
+
+        table.compare {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        table.compare th,
+        table.compare td {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table.compare th {
+            background: #f1f5f9;
+            color: #333;
+        }
+
         /* Mobile Responsiveness */
         @media (max-width: 768px) {
             h1 {
@@ -398,6 +538,10 @@
 
             button {
                 min-width: 100%;
+            }
+
+            .tabs .tab-btn {
+                min-width: 0;
             }
 
             .info-row {
@@ -430,9 +574,15 @@
     <div class="main-container">
         <!-- Main Tool Section -->
         <div class="container">
-            <h1>🔍 UUID Version 7 Parser & Timestamp Analyzer</h1>
-            <p class="subtitle">Parse and analyze UUID version 7 timestamps and components with instant decoding</p>
+            <h1>🔍 UUID v7 & Snowflake ID Parser</h1>
+            <p class="subtitle">Parse and analyze UUID version 7 and Snowflake ID timestamps and components with instant decoding</p>
 
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" id="tab-uuid" role="tab" aria-selected="true" aria-controls="panel-uuid" onclick="switchTab('uuid')">UUID v7</button>
+                <button class="tab-btn" id="tab-snowflake" role="tab" aria-selected="false" aria-controls="panel-snowflake" onclick="switchTab('snowflake')">Snowflake ID</button>
+            </div>
+
+            <div class="tab-panel active" id="panel-uuid" role="tabpanel" aria-labelledby="tab-uuid">
             <div class="input-group">
                 <label for="uuidInput">Enter UUID v7 (with or without dashes):</label>
                 <input 
@@ -514,6 +664,120 @@
                 <div class="info-card">
                     <div class="section-title">Binary Representation</div>
                     <div class="binary-display" id="binaryDisplay"></div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Snowflake ID Tool -->
+            <div class="tab-panel" id="panel-snowflake" role="tabpanel" aria-labelledby="tab-snowflake">
+                <div class="input-group">
+                    <label for="sfInput">Enter Snowflake ID (decimal, or hex with 0x prefix):</label>
+                    <input
+                        type="text"
+                        id="sfInput"
+                        placeholder="e.g., 1541815603606036480"
+                        aria-label="Snowflake ID input field">
+                </div>
+
+                <div class="input-group">
+                    <label for="sfEpochPreset">Epoch (the start time the timestamp counts from):</label>
+                    <div class="epoch-row">
+                        <select id="sfEpochPreset" onchange="onEpochPresetChange()" aria-label="Epoch preset">
+                            <option value="1288834974657">Twitter / X (2010-11-04)</option>
+                            <option value="1420070400000">Discord (2015-01-01)</option>
+                            <option value="0">Unix epoch (1970-01-01)</option>
+                            <option value="custom">Custom epoch…</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="sfEpochCustom"
+                            placeholder="Custom epoch in ms, e.g. 1288834974657"
+                            aria-label="Custom epoch in milliseconds"
+                            style="display: none;">
+                    </div>
+                    <p class="hint">Layout: 1 sign bit · 41-bit timestamp · 5-bit datacenter ID · 5-bit worker ID · 12-bit sequence.</p>
+                </div>
+
+                <div class="button-group">
+                    <button class="parse-btn" onclick="parseSnowflake()" aria-label="Parse Snowflake ID">Parse Snowflake</button>
+                    <button class="generate-btn" onclick="generateSnowflake()" aria-label="Generate new Snowflake ID">Generate Snowflake</button>
+                    <button class="clear-btn" onclick="clearSnowflake()" aria-label="Clear Snowflake fields">Clear</button>
+                </div>
+
+                <div class="error" id="sfError" role="alert"></div>
+
+                <div class="results" id="sfResults">
+                    <div class="info-card">
+                        <div class="section-title">Basic Information</div>
+                        <div class="info-row">
+                            <span class="info-label">Snowflake ID (decimal):</span>
+                            <span class="info-value" id="sfDecimal"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Hexadecimal:</span>
+                            <span class="info-value" id="sfHex"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Epoch Used:</span>
+                            <span class="info-value" id="sfEpoch"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="section-title">Timestamp Information</div>
+                        <div class="info-row">
+                            <span class="info-label">Unix Timestamp (ms):</span>
+                            <span class="info-value" id="sfTimestamp"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Date & Time (UTC):</span>
+                            <span class="info-value" id="sfDatetime"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Date & Time (Local):</span>
+                            <span class="info-value" id="sfDatetimeLocal"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Relative Time:</span>
+                            <span class="info-value" id="sfRelativeTime"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="section-title">Snowflake Components</div>
+                        <div class="bit-bar" aria-hidden="true">
+                            <span class="seg-sign" style="flex: 1;" title="Sign bit">S</span>
+                            <span class="seg-time" style="flex: 41;">Timestamp · 41</span>
+                            <span class="seg-dc" style="flex: 5;" title="Datacenter ID">DC · 5</span>
+                            <span class="seg-worker" style="flex: 5;" title="Worker ID">Worker · 5</span>
+                            <span class="seg-seq" style="flex: 12;">Sequence · 12</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Timestamp Offset (41-bit):</span>
+                            <span class="info-value" id="sfTimeBits"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Datacenter ID (5-bit):</span>
+                            <span class="info-value" id="sfDatacenter"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Worker ID (5-bit):</span>
+                            <span class="info-value" id="sfWorker"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Machine ID (10-bit combined):</span>
+                            <span class="info-value" id="sfMachine"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sequence (12-bit):</span>
+                            <span class="info-value" id="sfSequence"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="section-title">Binary Representation</div>
+                        <div class="binary-display" id="sfBinaryDisplay"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -607,6 +871,49 @@
             <p>Assign UUID v7 identifiers to documents, ensuring both uniqueness and natural chronological ordering.</p>
         </div>
 
+        <div class="content-section" id="snowflake-guide">
+            <h2>What is a Snowflake ID?</h2>
+            <p>A Snowflake ID is a 64-bit, time-ordered unique identifier first designed at Twitter in 2010 and since adopted by Discord, Instagram, Mastodon and many other systems. Because it fits in a single 64-bit integer, it is smaller than a 128-bit UUID while still being roughly sortable by creation time.</p>
+
+            <h3>Snowflake ID Structure Breakdown</h3>
+            <ul>
+                <li><strong>Sign bit (1 bit):</strong> Always 0, so the ID stays a positive signed 64-bit integer</li>
+                <li><strong>Timestamp (41 bits):</strong> Milliseconds since a custom epoch — enough for about 69 years</li>
+                <li><strong>Datacenter ID (5 bits):</strong> Identifies the datacenter (0–31)</li>
+                <li><strong>Worker ID (5 bits):</strong> Identifies the machine or process within the datacenter (0–31)</li>
+                <li><strong>Sequence (12 bits):</strong> Counter for IDs created in the same millisecond on the same worker (0–4095)</li>
+            </ul>
+            <p>Some systems use the 10 machine bits differently — Discord calls them <em>internal worker ID</em> and <em>internal process ID</em> — but the bit positions are the same, so this parser works for them.</p>
+
+            <h3>Common Snowflake Epochs</h3>
+            <table class="compare">
+                <thead>
+                    <tr><th>System</th><th>Epoch (ms)</th><th>Date (UTC)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Twitter / X</td><td><code>1288834974657</code></td><td>2010-11-04 01:42:54.657</td></tr>
+                    <tr><td>Discord</td><td><code>1420070400000</code></td><td>2015-01-01 00:00:00</td></tr>
+                </tbody>
+            </table>
+
+            <h3>How to Decode a Snowflake ID</h3>
+            <p>The creation time is <code>(id &gt;&gt; 22) + epoch</code>. The datacenter ID is <code>(id &gt;&gt; 17) &amp; 0x1F</code>, the worker ID is <code>(id &gt;&gt; 12) &amp; 0x1F</code>, and the sequence is <code>id &amp; 0xFFF</code>. Switch to the <a href="#snowflake" onclick="switchTab('snowflake'); document.getElementById('tab-snowflake').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;">Snowflake ID tab</a> above to do this instantly.</p>
+
+            <h3>UUID v7 vs Snowflake ID</h3>
+            <table class="compare">
+                <thead>
+                    <tr><th></th><th>UUID v7</th><th>Snowflake ID</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Size</td><td>128 bits</td><td>64 bits</td></tr>
+                    <tr><td>Timestamp</td><td>48-bit Unix ms</td><td>41-bit ms since a custom epoch</td></tr>
+                    <tr><td>Uniqueness from</td><td>74 random bits</td><td>Machine ID + sequence counter</td></tr>
+                    <tr><td>Coordination needed</td><td>None</td><td>Each worker needs a unique machine ID</td></tr>
+                    <tr><td>Standard</td><td>RFC 9562</td><td>No formal standard</td></tr>
+                </tbody>
+            </table>
+        </div>
+
         <div class="content-section">
             <h2>Frequently Asked Questions (FAQ)</h2>
             
@@ -633,11 +940,20 @@
 
             <h3>Can I use UUID v7 as a database primary key?</h3>
             <p>Yes! UUID v7 is excellent for database primary keys because its time-ordered nature improves B-tree index performance and reduces fragmentation compared to random UUIDs.</p>
+
+            <h3>What is a Snowflake ID?</h3>
+            <p>A Snowflake ID is a 64-bit, time-ordered identifier first designed at Twitter. It contains a sign bit, a 41-bit millisecond timestamp relative to a custom epoch, a 10-bit machine ID (often split into 5-bit datacenter and 5-bit worker IDs), and a 12-bit sequence number.</p>
+
+            <h3>How do I get the timestamp from a Snowflake ID?</h3>
+            <p>Shift the ID right by 22 bits and add the epoch used by the system that generated it. For Twitter/X the epoch is 1288834974657 ms; for Discord it is 1420070400000 ms. Paste the ID into the Snowflake tab and pick the epoch to decode it instantly.</p>
+
+            <h3>Why does my Snowflake ID show the wrong date?</h3>
+            <p>Each system picks its own epoch. If the decoded date looks wrong, the ID was probably generated with a different epoch — try another preset or enter the system's custom epoch in milliseconds.</p>
         </div>
 
         <footer>
-            <p>&copy; 2025 UUIDParser.net - Free UUID v7 Parser & Analyzer Tool</p>
-            <p>Parse, decode, and analyze UUID version 7 identifiers with detailed timestamp and component breakdown</p>
+            <p>&copy; 2025 UUIDParser.net - Free UUID v7 & Snowflake ID Parser</p>
+            <p>Parse, decode, and analyze UUID version 7 and Snowflake identifiers with detailed timestamp and component breakdown</p>
         </footer>
     </div>
 
@@ -738,7 +1054,7 @@ ${binary.substring(0, 48).match(/.{1,8}/g).join(' ')}
 <span class="highlight">Random B (62 bits):</span>
 ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
             `;
-            document.getElementById('binaryDisplay').innerHTML = binaryFormatted;
+            document.getElementById('binaryDisplay').innerHTML = binaryFormatted.trim();
 
             results.style.display = 'block';
             
@@ -797,16 +1113,180 @@ ${binary.substring(66, 128).match(/.{1,8}/g).join(' ')}
             return `${prefix}${seconds} second${seconds !== 1 ? 's' : ''}${suffix}`;
         }
 
+        // ---------- Tabs ----------
+        function switchTab(name) {
+            ['uuid', 'snowflake'].forEach(function(tab) {
+                const active = tab === name;
+                document.getElementById('tab-' + tab).classList.toggle('active', active);
+                document.getElementById('tab-' + tab).setAttribute('aria-selected', active ? 'true' : 'false');
+                document.getElementById('panel-' + tab).classList.toggle('active', active);
+            });
+            if (history.replaceState) {
+                history.replaceState(null, '', name === 'snowflake' ? '#snowflake' : location.pathname + location.search);
+            }
+            document.getElementById(name === 'snowflake' ? 'sfInput' : 'uuidInput').focus();
+        }
+
+        // ---------- Snowflake ID ----------
+        const SF_MAX = (1n << 63n) - 1n;
+        const SF_TIME_MAX = (1n << 41n) - 1n;
+        // Machine IDs and a sequence counter for generated IDs, kept for this page visit
+        const sfGen = {
+            datacenter: Math.floor(Math.random() * 32),
+            worker: Math.floor(Math.random() * 32),
+            lastMs: -1,
+            sequence: 0
+        };
+
+        function onEpochPresetChange() {
+            const custom = document.getElementById('sfEpochPreset').value === 'custom';
+            const customInput = document.getElementById('sfEpochCustom');
+            customInput.style.display = custom ? 'block' : 'none';
+            if (custom) customInput.focus();
+        }
+
+        function getSnowflakeEpoch() {
+            const preset = document.getElementById('sfEpochPreset');
+            if (preset.value !== 'custom') {
+                return { value: Number(preset.value), label: preset.options[preset.selectedIndex].text };
+            }
+            const raw = document.getElementById('sfEpochCustom').value.trim();
+            if (!/^\d{1,15}$/.test(raw)) {
+                return { error: 'Please enter the custom epoch as a whole number of milliseconds since 1970-01-01 (e.g. 1288834974657).' };
+            }
+            return { value: Number(raw), label: 'Custom' };
+        }
+
+        function showSnowflakeError(message) {
+            const error = document.getElementById('sfError');
+            error.textContent = message;
+            error.style.display = 'block';
+            document.getElementById('sfResults').style.display = 'none';
+        }
+
+        function parseSnowflake() {
+            const input = document.getElementById('sfInput').value.trim().replace(/[,_\s]/g, '');
+            const error = document.getElementById('sfError');
+            const results = document.getElementById('sfResults');
+            error.style.display = 'none';
+            error.textContent = '';
+
+            let id;
+            if (/^0x[0-9a-f]{1,16}$/i.test(input)) {
+                id = BigInt(input);
+            } else if (/^\d{1,20}$/.test(input)) {
+                id = BigInt(input);
+            } else {
+                showSnowflakeError('Invalid Snowflake ID. Enter a positive whole number (e.g. 1541815603606036480) or a hex value starting with 0x.');
+                return;
+            }
+            if (id > SF_MAX) {
+                showSnowflakeError('This value is larger than a signed 64-bit integer (9223372036854775807), so it is not a valid Snowflake ID.');
+                return;
+            }
+
+            const epoch = getSnowflakeEpoch();
+            if (epoch.error) {
+                showSnowflakeError(epoch.error);
+                return;
+            }
+
+            const timeOffset = id >> 22n;
+            const datacenter = Number((id >> 17n) & 0x1Fn);
+            const worker = Number((id >> 12n) & 0x1Fn);
+            const machine = Number((id >> 12n) & 0x3FFn);
+            const sequence = Number(id & 0xFFFn);
+
+            const timestamp = Number(timeOffset) + epoch.value;
+            const date = new Date(timestamp);
+            const relativeTime = formatRelativeTime(Date.now() - timestamp);
+
+            document.getElementById('sfDecimal').textContent = id.toString();
+            document.getElementById('sfHex').textContent = '0x' + id.toString(16).padStart(16, '0');
+            document.getElementById('sfEpoch').textContent = `${epoch.label} — ${epoch.value} (${new Date(epoch.value).toISOString()})`;
+
+            document.getElementById('sfTimestamp').textContent = timestamp.toLocaleString();
+            document.getElementById('sfDatetime').textContent = date.toUTCString() + ' (' + date.toISOString() + ')';
+            document.getElementById('sfDatetimeLocal').textContent = date.toString();
+            document.getElementById('sfRelativeTime').textContent = relativeTime;
+
+            document.getElementById('sfTimeBits').textContent = `${timeOffset.toString()} ms after epoch (0x${timeOffset.toString(16)})`;
+            document.getElementById('sfDatacenter').textContent = `${datacenter} (0b${datacenter.toString(2).padStart(5, '0')})`;
+            document.getElementById('sfWorker').textContent = `${worker} (0b${worker.toString(2).padStart(5, '0')})`;
+            document.getElementById('sfMachine').textContent = `${machine} (0x${machine.toString(16).padStart(3, '0')})`;
+            document.getElementById('sfSequence').textContent = `${sequence} (0x${sequence.toString(16).padStart(3, '0')})`;
+
+            const binary = id.toString(2).padStart(64, '0');
+            document.getElementById('sfBinaryDisplay').innerHTML = `
+<span class="highlight">Sign (1 bit):</span> <span class="bin-sign">${binary.substring(0, 1)}</span>
+<span class="highlight">Timestamp (41 bits):</span>
+<span class="bin-time">${binary.substring(1, 42).match(/.{1,8}/g).join(' ')}</span>
+
+<span class="highlight">Datacenter ID (5 bits):</span> <span class="bin-dc">${binary.substring(42, 47)}</span>
+<span class="highlight">Worker ID (5 bits):</span> <span class="bin-worker">${binary.substring(47, 52)}</span>
+<span class="highlight">Sequence (12 bits):</span> <span class="bin-seq">${binary.substring(52, 64)}</span>
+            `.trim();
+
+            results.style.display = 'block';
+            results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function generateSnowflake() {
+            const epoch = getSnowflakeEpoch();
+            if (epoch.error) {
+                showSnowflakeError(epoch.error);
+                return;
+            }
+            const now = Date.now();
+            const offset = BigInt(now - epoch.value);
+            if (offset < 0n || offset > SF_TIME_MAX) {
+                showSnowflakeError('The current time cannot be represented with this epoch (the 41-bit timestamp would be negative or overflow). Choose a different epoch.');
+                return;
+            }
+
+            if (now === sfGen.lastMs) {
+                sfGen.sequence = (sfGen.sequence + 1) & 0xFFF;
+            } else {
+                sfGen.sequence = 0;
+                sfGen.lastMs = now;
+            }
+
+            const id = (offset << 22n)
+                | (BigInt(sfGen.datacenter) << 17n)
+                | (BigInt(sfGen.worker) << 12n)
+                | BigInt(sfGen.sequence);
+
+            document.getElementById('sfInput').value = id.toString();
+            parseSnowflake();
+        }
+
+        function clearSnowflake() {
+            document.getElementById('sfInput').value = '';
+            document.getElementById('sfResults').style.display = 'none';
+            document.getElementById('sfError').style.display = 'none';
+        }
+
         // Allow parsing on Enter key
         document.getElementById('uuidInput').addEventListener('keypress', function(event) {
             if (event.key === 'Enter') {
                 parseUUID();
             }
         });
+        ['sfInput', 'sfEpochCustom'].forEach(function(fieldId) {
+            document.getElementById(fieldId).addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    parseSnowflake();
+                }
+            });
+        });
 
-        // Auto-focus input on load
+        // Open the requested tab and focus its input on load
         window.addEventListener('load', function() {
-            document.getElementById('uuidInput').focus();
+            if (location.hash === '#snowflake') {
+                switchTab('snowflake');
+            } else {
+                document.getElementById('uuidInput').focus();
+            }
         });
     </script>
 </body>
